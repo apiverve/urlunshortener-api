@@ -67,7 +67,9 @@ paths:
               properties:
                 url:
                   type: string
-                  description: The shortened URL to unshorten
+                  description: >-
+                    The shortened URL to unshorten; without a scheme, https://
+                    is assumed
               required:
                 - url
 components:
