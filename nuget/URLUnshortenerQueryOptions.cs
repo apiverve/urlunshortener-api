@@ -11,7 +11,7 @@ namespace APIVerve.API.URLUnshortener
     public class URLUnshortenerQueryOptions
     {
         /// <summary>
-        /// The shortened URL to unshorten
+        /// The shortened URL to unshorten; without a scheme, https:// is assumed
         /// </summary>
         [JsonProperty("url")]
         public string Url { get; set; }
