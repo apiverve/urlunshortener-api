@@ -62,6 +62,12 @@ class UrlunshortenerData {
   num? redirectCount;
   String? destinationDomain;
   List<String>? redirectChain;
+  num? finalStatusCode;
+  bool? isShortener;
+  List<UrlunshortenerDataHopsItem>? hops;
+  bool? loopDetected;
+  bool? httpsDowngrade;
+  bool? destinationPhishing;
 
   UrlunshortenerData({
     this.source,
@@ -70,6 +76,12 @@ class UrlunshortenerData {
     this.redirectCount,
     this.destinationDomain,
     this.redirectChain,
+    this.finalStatusCode,
+    this.isShortener,
+    this.hops,
+    this.loopDetected,
+    this.httpsDowngrade,
+    this.destinationPhishing,
   });
 
   factory UrlunshortenerData.fromJson(Map<String, dynamic> json) => UrlunshortenerData(
@@ -79,6 +91,27 @@ class UrlunshortenerData {
       redirectCount: json['redirectCount'],
       destinationDomain: json['destinationDomain'],
       redirectChain: (json['redirectChain'] as List?)?.cast<String>(),
+      finalStatusCode: json['finalStatusCode'],
+      isShortener: json['isShortener'],
+      hops: (json['hops'] as List?)?.map((e) => UrlunshortenerDataHopsItem.fromJson(e)).toList(),
+      loopDetected: json['loopDetected'],
+      httpsDowngrade: json['httpsDowngrade'],
+      destinationPhishing: json['destinationPhishing'],
+    );
+}
+
+class UrlunshortenerDataHopsItem {
+  String? url;
+  num? status;
+
+  UrlunshortenerDataHopsItem({
+    this.url,
+    this.status,
+  });
+
+  factory UrlunshortenerDataHopsItem.fromJson(Map<String, dynamic> json) => UrlunshortenerDataHopsItem(
+      url: json['url'],
+      status: json['status'],
     );
 }
 
