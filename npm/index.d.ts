@@ -25,12 +25,23 @@ declare module '@apiverve/urlunshortener' {
 
 
   interface URLUnshortenerData {
-      source:            null | string;
-      destination:       null | string;
-      unshortened:       boolean | null;
-      redirectCount:     number | null;
-      destinationDomain: null | string;
-      redirectChain:     (null | string)[];
+      source:              null | string;
+      destination:         null | string;
+      unshortened:         boolean | null;
+      redirectCount:       number | null;
+      destinationDomain:   null | string;
+      redirectChain:       (null | string)[];
+      finalStatusCode:     number | null;
+      isShortener:         boolean | null;
+      hops:                Hop[];
+      loopDetected:        boolean | null;
+      httpsDowngrade:      boolean | null;
+      destinationPhishing: boolean | null;
+  }
+  
+  interface Hop {
+      url:    null | string;
+      status: number | null;
   }
 
   export default class urlunshortenerWrapper {
