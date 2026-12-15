@@ -1,6 +1,6 @@
 # [URL Unshortener API](https://apiverve.com/marketplace/urlunshortener?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-URL Unshortener expands shortened links to reveal their final destination URL and destination domain. Send any short link to inspect the resolved address and redirect count; paid plans add the full redirect chain.
+URL Unshortener expands shortened links to reveal their final destination URL and destination domain. Send any short link to inspect the resolved address, redirect count, final HTTP status and whether the link&#x27;s own domain is a known URL shortener; paid plans add the full redirect chain with each hop&#x27;s status, a phishing check on the destination, and loop and HTTPS-downgrade flags.
 
 The URL Unshortener API provides a simple, reliable way to integrate url unshortener functionality into your applications. Built for developers who need production-ready url unshortener capabilities without the complexity of building from scratch.
 
@@ -225,7 +225,22 @@ A real response from the URL Unshortener API:
     "redirectChain": [
       "https://bit.ly/3k3j4",
       "http://www.allclimbing.com/archive/2009/09/climbing-video-alex-puccio-on-trice-v12/"
-    ]
+    ],
+    "finalStatusCode": 200,
+    "isShortener": true,
+    "hops": [
+      {
+        "url": "https://bit.ly/3k3j4",
+        "status": 301
+      },
+      {
+        "url": "http://www.allclimbing.com/archive/2009/09/climbing-video-alex-puccio-on-trice-v12/",
+        "status": 200
+      }
+    ],
+    "loopDetected": false,
+    "httpsDowngrade": true,
+    "destinationPhishing": false
   }
 }
 ```
