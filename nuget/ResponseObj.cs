@@ -49,6 +49,33 @@ namespace APIVerve.API.URLUnshortener
 
         [JsonProperty("redirectChain")]
         public Uri[] RedirectChain { get; set; }
+
+        [JsonProperty("finalStatusCode")]
+        public long? FinalStatusCode { get; set; }
+
+        [JsonProperty("isShortener")]
+        public bool? IsShortener { get; set; }
+
+        [JsonProperty("hops")]
+        public Hop[] Hops { get; set; }
+
+        [JsonProperty("loopDetected")]
+        public bool? LoopDetected { get; set; }
+
+        [JsonProperty("httpsDowngrade")]
+        public bool? HttpsDowngrade { get; set; }
+
+        [JsonProperty("destinationPhishing")]
+        public bool? DestinationPhishing { get; set; }
+    }
+
+    public partial class Hop
+    {
+        [JsonProperty("url")]
+        public Uri Url { get; set; }
+
+        [JsonProperty("status")]
+        public long? Status { get; set; }
     }
 
     public partial class Premium
